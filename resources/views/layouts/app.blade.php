@@ -67,6 +67,19 @@
         .auth-head { background:linear-gradient(120deg,#050505,var(--brand)); color:#fff; padding:1.4rem 1.5rem }
         .auth-head h2 { color:#fff; margin:0 } .auth-head p { margin:.25rem 0 0; color:#c8d0de }
         .auth-body { padding:1.4rem 1.5rem }
+        .auth-step-progress { display:grid; gap:.45rem; list-style:none; margin:0 0 1.25rem; padding:0; grid-template-columns:repeat(var(--step-count),minmax(0,1fr)) }
+        .auth-step-progress li { border-bottom:3px solid var(--line); color:var(--mute); font-size:.76rem; padding:.35rem .15rem; overflow-wrap:anywhere }
+        .auth-step-progress li[aria-current="step"] { border-color:var(--brand); color:var(--brand); font-weight:700 }
+        .auth-step-progress li.is-complete { border-color:var(--brand-2); color:var(--brand-2) }
+        .auth-step-panel[hidden] { display:none }
+        .auth-step-actions { display:flex; align-items:center; gap:.6rem; margin-top:1.1rem }
+        .auth-step-actions [data-auth-step-next], .auth-step-actions [data-auth-step-submit] { margin-left:auto }
+        .auth-step-actions [hidden] { display:none }
+        .auth-wrap .auth-step-actions button[type="submit"] { width:100% }
+        .auth-forgot-password { display:block; margin:.45rem 0 0 auto; padding:0; border:0; background:none; color:var(--brand); font:inherit; text-decoration:underline; cursor:pointer }
+        .registration-card { max-width:760px; margin:2rem auto }
+        .registration-card h2 { margin-top:0 }
+        .registration-card .grid-form { grid-template-columns:minmax(0,1fr) }
 
         .stage-board { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) }
         .stage-group { border:1px solid var(--line); border-radius:10px; background:#fafbfc; overflow:hidden }
@@ -86,6 +99,10 @@
         .stat-card .stat-value { margin:.2rem 0 0; font-size:1.8rem; line-height:1.1 }
         .stat-card .stat-label { color:var(--mute); font-size:.88rem }
 
+        @media (max-width:560px) {
+            .auth-step-progress li { font-size:.68rem }
+            .registration-card { padding:1rem }
+        }
         @media print { header.top, .noprint { display:none } body { background:#fff } .card { box-shadow:none } }
     </style>
 </head>

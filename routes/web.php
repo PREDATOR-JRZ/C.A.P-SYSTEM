@@ -7,10 +7,11 @@ use App\Http\Controllers\Student;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
+Route::view('/verify-email', 'auth.verify-email')->name('verification.notice');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store']);
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store']);
 });
