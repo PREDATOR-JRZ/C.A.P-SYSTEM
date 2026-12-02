@@ -72,10 +72,14 @@
         .auth-step-progress li[aria-current="step"] { border-color:var(--brand); color:var(--brand); font-weight:700 }
         .auth-step-progress li.is-complete { border-color:var(--brand-2); color:var(--brand-2) }
         .auth-step-panel[hidden] { display:none }
-        .auth-step-actions { display:flex; justify-content:space-between; align-items:center; gap:.6rem; margin-top:1.1rem }
+        .auth-step-actions { display:flex; align-items:center; gap:.6rem; margin-top:1.1rem }
+        .auth-step-actions [data-auth-step-next], .auth-step-actions [data-auth-step-submit] { margin-left:auto }
         .auth-step-actions [hidden] { display:none }
+        .auth-wrap .auth-step-actions button[type="submit"] { width:100% }
+        .auth-forgot-password { display:block; margin:.45rem 0 0 auto; padding:0; border:0; background:none; color:var(--brand); font:inherit; text-decoration:underline; cursor:pointer }
         .registration-card { max-width:760px; margin:2rem auto }
         .registration-card h2 { margin-top:0 }
+        .registration-card .grid-form { grid-template-columns:minmax(0,1fr) }
 
         .stage-board { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)) }
         .stage-group { border:1px solid var(--line); border-radius:10px; background:#fafbfc; overflow:hidden }

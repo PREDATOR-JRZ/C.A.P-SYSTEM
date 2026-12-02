@@ -80,7 +80,7 @@ class RegisterController extends Controller
             return $user;
         });
 
-        $message = 'Account created. Verify your email using the link Firebase sent before logging in.';
+        $message = 'Account created. Check your email and follow the verification link to continue.';
 
         if ($identity['email_verified']) {
             auth()->login($user);
@@ -91,7 +91,9 @@ class RegisterController extends Controller
         $request->session()->flash('success', $message);
 
         return response()->json([
-            'redirect' => route($identity['email_verified'] ? 'student.dashboard' : 'login'),
+            'redirect' => $identity['email_verified']
+                ? route('student.dashboard')
+                : route('verification.notice', ['email' => $user->email]),
             'message' => $message,
         ]);
     }

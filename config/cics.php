@@ -10,7 +10,6 @@ return [
 
     'courses' => [
         'BSIT' => 'Bachelor of Science in Information Technology',
-        'BSCS' => 'Bachelor of Science in Computer Science',
         'BSIS' => 'Bachelor of Science in Information Systems',
     ],
 

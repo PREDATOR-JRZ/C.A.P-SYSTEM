@@ -45,8 +45,8 @@ Laravel application for the CICS admissions workflow (student registration, requ
 2. Register a Web App in the project and copy its web configuration values into `.env`: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, and `FIREBASE_APP_ID`. These web values are public client configuration, not service-account credentials.
 3. Create a Firebase Admin SDK service-account JSON file and set `FIREBASE_CREDENTIALS` to its absolute path. Keep the JSON outside the repository and never expose or commit it.
 4. Ensure the PHP `sodium` extension is enabled, then run `php artisan migrate` to add Firebase UID linking.
-5. Registration and login require verified Firebase email addresses. Firebase sends verification emails; configure the Firebase email template/sender before production use. Existing local accounts can use **Set up Firebase sign-in for an existing account**, verify their email, then log in to link the Firebase UID to the existing CICS account.
-6. Login is split into email and password steps; student registration is a four-step flow for personal information, course/status, contact information, and account details.
+5. Registration and login require verified Firebase email addresses. After registration, the verification screen waits for confirmation and redirects to the student dashboard when the link is opened in the same browser. If the link is opened elsewhere, verify the email and then log in. Configure the Firebase email template/sender before production use.
+6. Login is a single screen; student registration is a four-step flow for personal information, course/status, contact information, and account details.
 
 ### Scheduler (Step 6: dispose failed accounts)
 

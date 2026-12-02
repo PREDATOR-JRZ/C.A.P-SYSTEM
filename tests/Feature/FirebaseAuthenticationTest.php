@@ -17,9 +17,14 @@ class FirebaseAuthenticationTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('firebase-auth.js')
-            ->assertSee('auth-wizard.js')
-            ->assertSee('1. Email')
-            ->assertSee('firebase-link-account');
+            ->assertDontSee('Welcome back')
+            ->assertDontSee('auth-wizard.js')
+            ->assertDontSee('Login steps')
+            ->assertSee('name="email"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('firebase-forgot-password', false)
+            ->assertSee('Forgot password?')
+            ->assertDontSee('Set up Firebase sign-in for an existing account');
 
         $this->get(route('register'))
             ->assertOk()
@@ -27,7 +32,20 @@ class FirebaseAuthenticationTest extends TestCase
             ->assertSee('auth-wizard.js')
             ->assertSee('1. Personal')
             ->assertSee('2. Application')
+            ->assertSee('data-auth-step-back', false)
+            ->assertSee('data-auth-step-next', false)
+            ->assertDontSee('Bachelor of Science in Computer Science')
+            ->assertSee('placeholder="e.g. Juan"', false)
+            ->assertSee('placeholder="you@example.com"', false)
+            ->assertSee('placeholder="Re-enter your password"', false)
             ->assertSee('data-firebase-auth="register"', false);
+
+        $this->get(route('verification.notice', ['email' => 'student@example.com']))
+            ->assertOk()
+            ->assertSee('Verify your email')
+            ->assertSee('student@example.com')
+            ->assertSee('firebase-email-verification.js')
+            ->assertSee('data-firebase-email-verification', false);
     }
 
     public function test_registration_links_firebase_uid_and_requires_verified_email_before_login(): void
@@ -57,7 +75,7 @@ class FirebaseAuthenticationTest extends TestCase
         ]);
 
         $response->assertOk()
-            ->assertJsonPath('redirect', route('login'));
+            ->assertJsonPath('redirect', route('verification.notice', ['email' => 'student@example.com']));
 
         $user = User::where('email', 'student@example.com')->firstOrFail();
         $this->assertSame('firebase-student-1', $user->firebase_uid);
