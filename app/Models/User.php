@@ -26,7 +26,7 @@ class User extends Authenticatable
         self::ROLE_LEGACY_ADMIN,
     ];
 
-    protected $fillable = ['name', 'email', 'password', 'role'];
+    protected $fillable = ['name', 'email', 'email_verified_at', 'password', 'role', 'firebase_uid'];
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array
